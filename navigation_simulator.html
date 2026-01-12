@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Integrated Navigation System</title>
+
+    <style>
+      body {
+        display: flex;
+        font-family: Arial, sans-serif;
+        margin: 0;
+      }
+      canvas {
+        border: 1px solid #333;
+        background: #eef;
+      }
+      #panel {
+        width: 260px;
+        padding: 10px;
+        background: #f5f5f5;
+        border-left: 2px solid #ccc;
+      }
+      button {
+        width: 100%;
+        margin-top: 5px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <canvas id="chart" width="800" height="600"></canvas>
+
+    <div id="panel">
+      <label for="speed">speed</label>
+      <input
+        type="range"
+        id="speed"
+        name="speed"
+        min="0.4"
+        max="1.5"
+        step="0.01"
+        value="1"
+      />
+      <span id="speedVal">1.00</span>
+      <h3>Navigation Info</h3>
+      <p id="pos">Position: -</p>
+      <p id="spd">Speed: -</p>
+      <p id="hdg">Heading: -</p>
+      <p id="dist">Distance to WP: -</p>
+      <p id="eta">ETA: -</p>
+
+      <button onclick="navSystem.toggleOrientation()">
+        Toggle Orientation
+      </button>
+    </div>
+    <script src="simulator.js"></script>
+  </body>
+</html>
